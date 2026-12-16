@@ -1908,51 +1908,38 @@
    "Rules",
    "Starship"
   ],
-  "aliases": [],
-  "definition": "A starship’s structural integrity. Naval damage normally depletes the targeted arc’s Armor Slots first, then remaining damage converts to Hull loss through the naval Hull table; direct Hull loss bypasses Armor Slots and that conversion table.",
+  "aliases": [
+   "Hull thresholds",
+   "Capital armor",
+   "naval Overkill"
+  ],
+  "definition": "Each Slot in the struck arc stops one point. Apply remaining reductions and penetration, then compare the damage that gets through to this hull’s Major and Severe thresholds.",
   "status": "defined",
   "books": [
    "Corebook",
-   "Rust & Steel",
-   "Keeper's Companion"
+   "Rust & Steel"
   ],
   "sources": [
    {
     "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Chapter 17.",
-    "page": 168,
-    "pdfPage": 168,
-    "reference": "Chapter 17.",
+    "document": "VeilFarers Corebook 12.8",
+    "chapter": "Chapter 17",
+    "page": 163,
+    "pdfPage": 163,
+    "reference": "Chapter 17",
     "evidence": null
    },
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 177,
-    "pdfPage": 177,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Keeper's Companion",
-    "document": "VeilFarers Keeper's Companion 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 142,
-    "pdfPage": 142,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Sacred System Bible §7",
-    "reference": "Sacred System Bible §7",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 12",
+    "page": 176,
+    "pdfPage": 176,
+    "reference": "Chapter 12",
+    "evidence": null
    }
   ],
-  "occurrences": 3,
+  "occurrences": 2,
   "relatedTerms": [],
   "sourceEntryIds": [
    "corebook-hull",
@@ -1969,20 +1956,24 @@
   "canonical": true,
   "ruleCard": [
    {
-    "label": "Scale",
-    "value": "Starship structural integrity."
+    "label": "Absorbed",
+    "value": "Zero remaining damage costs no Hull."
    },
    {
-    "label": "Normal damage",
-    "value": "Targeted arc Armor Slots absorb first."
+    "label": "Penetration",
+    "value": "Lower both thresholds for this hit only, to a minimum of 1. Physical 0, Energy 2, Void or Neural 4."
    },
    {
-    "label": "After armor",
-    "value": "Remaining numerical damage converts to Hull loss through the naval Hull table."
+    "label": "Hull lost",
+    "value": "Below Major 1 · Major 2 · Severe 3. Add 1 for each full 10 over effective Severe."
+   },
+   {
+    "label": "Tier 4 armor",
+    "value": "Subtract 1 Hull loss per hit after Overkill, to a minimum of zero. Spent Slots stay spent."
    },
    {
     "label": "Direct Hull loss",
-    "value": "Bypasses Armor Slots and the conversion table."
+    "value": "Bypasses shields, thresholds and capital armor."
    }
   ],
   "highValueGroup": "Core Rules",
@@ -2104,9 +2095,11 @@
    "MR",
    "Mount Rating",
    "mount multiplier",
-   "naval multiplier"
+   "naval multiplier",
+   "firing at smaller ships",
+   "size penalty"
   ],
-  "definition": "The hull-scale naval damage multiplier representing the physical weapon output a ship can support. Tier 1 uses MR ×1, Tier 2–3 MR ×2, and Tier 4–5 MR ×3. Roll the complete printed naval damage expression once, including its flat modifier, then multiply by MR. Mount Rating is not character Proficiency.",
+  "definition": "Roll the full weapon expression, including the flat modifier, and multiply by the firing hull’s MR. Compare both ships’ MR for accuracy.",
   "status": "defined",
   "books": [
    "Corebook",
@@ -2115,49 +2108,24 @@
   "sources": [
    {
     "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Verified PDF term reference",
-    "page": 169,
-    "pdfPage": 169,
-    "reference": "PDF section containing Mount Rating (MR)",
-    "evidence": "Verified term extraction from canonical PDF"
-   },
-   {
-    "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 170,
-    "pdfPage": 170,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
+    "document": "VeilFarers Corebook 12.8",
+    "chapter": "Chapter 17",
+    "page": 162,
+    "pdfPage": 162,
+    "reference": "Chapter 17",
+    "evidence": null
    },
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 176,
-    "pdfPage": 176,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 206,
-    "pdfPage": 206,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Sacred System Bible §7",
-    "reference": "Sacred System Bible §7",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 13",
+    "page": 210,
+    "pdfPage": 210,
+    "reference": "Chapter 13",
+    "evidence": null
    }
   ],
-  "occurrences": 4,
+  "occurrences": 2,
   "relatedTerms": [
    {
     "id": "corebook-ship-tier",
@@ -2194,24 +2162,28 @@
   "canonical": true,
   "ruleCard": [
    {
-    "label": "Tier 1",
-    "value": "MR ×1."
+    "label": "Small craft",
+    "value": "×1"
    },
    {
-    "label": "Tier 2–3",
-    "value": "MR ×2."
+    "label": "Standard vessel",
+    "value": "×2"
    },
    {
-    "label": "Tier 4–5",
-    "value": "MR ×3."
+    "label": "Capital vessel",
+    "value": "×3"
    },
    {
-    "label": "Operation",
-    "value": "Roll complete printed naval damage once, including flat modifier, then multiply by MR."
+    "label": "One step down",
+    "value": "−2 to hit."
    },
    {
-    "label": "Meaning",
-    "value": "Hull-scale weapon output: power, cooling, recoil support, space."
+    "label": "Two steps down",
+    "value": "−2 and Disadvantage. Advantage cancels Disadvantage and leaves the −2."
+   },
+   {
+    "label": "Same or larger target",
+    "value": "No size penalty."
    }
   ],
   "doNotConfuse": "Mount Rating belongs to the hull scale. It is not character Proficiency.",
@@ -2600,52 +2572,36 @@
    "Lock",
    "lock",
    "target lock",
-   "sensor target"
+   "sensor target",
+   "Tier DC"
   ],
-  "definition": "A Sensors-station Action against an eligible vehicle- or starship-scale target. Roll Knowledge against DC 5/10/15/20/25 by naval range band; on success the next Gunner attack from the locking ship has Advantage and then spends the Lock. Personal-scale creatures cannot carry Sensor Lock.",
+  "definition": "Spend your Sensors Spotlight with a working Sensor Array. Roll Knowledge against the target’s Tier DC. The next Gunner attack from your ship against that target gains Advantage and spends the Lock.",
   "status": "defined",
   "books": [
    "Corebook",
-   "Rust & Steel",
-   "Keeper's Companion"
+   "Rust & Steel"
   ],
   "sources": [
    {
     "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Verified PDF term reference",
-    "page": 170,
-    "pdfPage": 170,
-    "reference": "PDF section containing Sensor Lock",
-    "evidence": "Verified term extraction from canonical PDF"
+    "document": "VeilFarers Corebook 12.8",
+    "chapter": "Chapter 17",
+    "page": 163,
+    "pdfPage": 163,
+    "reference": "Chapter 17",
+    "evidence": null
    },
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 216,
-    "pdfPage": 216,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Keeper's Companion",
-    "document": "VeilFarers Keeper's Companion 12.04",
-    "chapter": "Highlighted canonical PDF term",
-    "page": 142,
-    "pdfPage": 142,
-    "reference": "Highlighted canonical PDF term",
-    "evidence": "Standalone bold label in canonical PDF"
-   },
-   {
-    "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Sacred System Bible §7",
-    "reference": "Sacred System Bible §7",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 12",
+    "page": 175,
+    "pdfPage": 175,
+    "reference": "Chapter 12",
+    "evidence": null
    }
   ],
-  "occurrences": 3,
+  "occurrences": 2,
   "relatedTerms": [
    {
     "id": "corebook-ship-evasion",
@@ -2712,28 +2668,20 @@
   "canonical": true,
   "ruleCard": [
    {
-    "label": "Action",
-    "value": "Sensors-station Action."
+    "label": "Eligible targets",
+    "value": "Vehicles and starships in sensor range. A vehicle without a printed Tier counts as Tier 1."
    },
    {
-    "label": "Eligible target",
-    "value": "Vehicle- or starship-scale target only."
+    "label": "Tier DC",
+    "value": "Tier 1 · 10 / Tier 2 · 15 / Tier 3 · 20 / Tier 4 · 25 / Tier 5 · 30"
    },
    {
-    "label": "Roll",
-    "value": "Knowledge."
-   },
-   {
-    "label": "DC by band",
-    "value": "Adjacent 5 · Engagement 10 · Standard 15 · Long 20 · Extreme 25."
-   },
-   {
-    "label": "Success",
-    "value": "Next Gunner attack from the locking ship gains Advantage, then spends the Lock."
+    "label": "Range",
+    "value": "Range determines eligibility. At Extreme you need a Lock and Guided or explicit sensor guidance."
    },
    {
     "label": "Personal targets",
-    "value": "Cannot carry Sensor Lock."
+    "value": "Characters and creatures cannot carry a Lock."
    }
   ],
   "doNotConfuse": "Personal tracking data and personal Guided/Indirect mechanics are not Sensor Lock.",
@@ -2970,30 +2918,33 @@
    "Starship"
   ],
   "aliases": [],
-  "definition": "The hull-scale classification used for starships. Tier 1 is Small Craft, Tier 2–3 are Standard/medium vessels, Tier 4 is Capital, and Tier 5 is legendary/set-piece; Tier anchors baseline Evasion, Hull scale, and Mount Rating.",
+  "definition": "Use the target’s Tier to set Sensor Lock difficulty. Use the two hulls’ Mount Ratings for the size penalty. A Tier 2 Corvette and a Tier 3 Frigate are both MR ×2.",
   "status": "defined",
   "books": [
-   "Corebook"
+   "Corebook",
+   "Rust & Steel"
   ],
   "sources": [
    {
     "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Verified PDF term reference",
-    "page": 173,
-    "pdfPage": 173,
-    "reference": "PDF section containing Ship Tier",
-    "evidence": "Verified term extraction from canonical PDF"
+    "document": "VeilFarers Corebook 12.8",
+    "chapter": "Chapter 17",
+    "page": 161,
+    "pdfPage": 161,
+    "reference": "Chapter 17",
+    "evidence": null
    },
    {
-    "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Sacred System Bible §7",
-    "reference": "Sacred System Bible §7",
-    "evidence": "Curated from canonical rules source"
+    "book": "Rust & Steel",
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 12",
+    "page": 175,
+    "pdfPage": 175,
+    "reference": "Chapter 12",
+    "evidence": null
    }
   ],
-  "occurrences": 1,
+  "occurrences": 2,
   "relatedTerms": [],
   "sourceEntryIds": [
    "corebook-ship-tier"
@@ -3008,24 +2959,12 @@
   "canonical": true,
   "ruleCard": [
    {
-    "label": "Tier 1",
-    "value": "Small Craft."
+    "label": "Tier DC",
+    "value": "10 / 15 / 20 / 25 / 30 for Tiers 1 to 5."
    },
    {
-    "label": "Tier 2–3",
-    "value": "Standard / medium vessels."
-   },
-   {
-    "label": "Tier 4",
-    "value": "Capital."
-   },
-   {
-    "label": "Tier 5",
-    "value": "Legendary / set-piece."
-   },
-   {
-    "label": "Anchors",
-    "value": "Baseline Evasion, Hull scale, and Mount Rating."
+    "label": "Common hulls",
+    "value": "Check the printed hull for its thresholds, Slots and Heat Cap."
    }
   ],
   "highValueGroup": "Core Rules",
@@ -4395,7 +4334,7 @@
    "Weapon"
   ],
   "aliases": [],
-  "definition": "Add +1d6 to the printed damage pool against Tier 4 or Tier 5 targets and take -2 on attack Rolls against Tier 1 targets. Add the die before applying Mount Rating.",
+  "definition": "Add +1d6 before MR against Tier 4 or 5 targets. Apply the normal MR size comparison once. This tag adds no further accuracy penalty.",
   "status": "defined",
   "books": [
    "Rust & Steel"
@@ -4403,10 +4342,12 @@
   "sources": [
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Chapter 13.1 — Ship Weapon Properties",
-    "reference": "Chapter 13.1 — Ship Weapon Properties",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 13",
+    "page": 210,
+    "pdfPage": 210,
+    "reference": "Chapter 13",
+    "evidence": null
    }
   ],
   "occurrences": 1,
@@ -4426,7 +4367,7 @@
    },
    {
     "label": "Rule",
-    "value": "Add +1d6 to the printed damage pool against Tier 4 or Tier 5 targets and take -2 on attack Rolls against Tier 1 targets. Add the die before applying Mount Rating."
+    "value": "Add +1d6 before MR against Tier 4 or 5 targets. Apply the normal MR size comparison once. This tag adds no further accuracy penalty."
    }
   ],
   "highValueGroup": "Naval Weapon Tags"
@@ -4772,7 +4713,7 @@
   "aliases": [
    "Naval Disruptor"
   ],
-  "definition": "Let D be the complete naval damage total after Mount Rating and S the targeted arc's Armor Slots when the hit begins. Remove up to min(S, 2 × D) Slots. If the arc is depleted, calculate remaining unmodified damage as max(0, D - ceil(S / 2)), halve it rounded down, and resolve that result through the Hull table. No doubled value carries into Hull. This naval tag is distinct from the personal-scale Disruptor property.",
+  "definition": "Let D be the complete naval damage total after Mount Rating and S the targeted arc's Armor Slots when the hit begins. Remove up to min(S, 2 × D) Slots. If the arc is depleted, calculate remaining unmodified damage as max(0, D - ceil(S / 2)), halve it rounded down, and resolve that result using the target’s Hull thresholds and Overkill. No doubled value carries into Hull. This naval tag is distinct from the personal-scale Disruptor property.",
   "status": "defined",
   "books": [
    "Rust & Steel"
@@ -4780,10 +4721,12 @@
   "sources": [
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Chapter 13.1 — Ship Weapon Properties",
-    "reference": "Chapter 13.1 — Ship Weapon Properties",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 13",
+    "page": 211,
+    "pdfPage": 211,
+    "reference": "Chapter 13",
+    "evidence": null
    }
   ],
   "occurrences": 1,
@@ -4803,7 +4746,7 @@
    },
    {
     "label": "Rule",
-    "value": "Let D be the complete naval damage total after Mount Rating and S the targeted arc's Armor Slots when the hit begins. Remove up to min(S, 2 × D) Slots. If the arc is depleted, calculate remaining unmodified damage as max(0, D - ceil(S / 2)), halve it rounded down, and resolve that result through the Hull table. No doubled value carries into Hull. This naval tag is distinct from the personal-scale Disruptor property."
+    "value": "Let D be the complete naval damage total after Mount Rating and S the targeted arc's Armor Slots when the hit begins. Remove up to min(S, 2 × D) Slots. If the arc is depleted, calculate remaining unmodified damage as max(0, D - ceil(S / 2)), halve it rounded down, and resolve that result using the target’s Hull thresholds and Overkill. No doubled value carries into Hull. This naval tag is distinct from the personal-scale Disruptor property."
    }
   ],
   "highValueGroup": "Naval Weapon Tags",
@@ -6632,7 +6575,7 @@
    "Weapon"
   ],
   "aliases": [],
-  "definition": "Apply the complete damage total directly through the Hull severity table. The targeted arc loses no Armor Slots from this hit.",
+  "definition": "Apply the complete damage total directly using the target’s Hull thresholds and Overkill. The targeted arc loses no Armor Slots from this hit.",
   "status": "defined",
   "books": [
    "Rust & Steel"
@@ -6640,10 +6583,12 @@
   "sources": [
    {
     "book": "Rust & Steel",
-    "document": "VeilFarers Rust & Steel 12.04",
-    "chapter": "Chapter 13.1 — Ship Weapon Properties",
-    "reference": "Chapter 13.1 — Ship Weapon Properties",
-    "evidence": "Curated from canonical rules source"
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 13",
+    "page": 211,
+    "pdfPage": 211,
+    "reference": "Chapter 13",
+    "evidence": null
    }
   ],
   "occurrences": 1,
@@ -6663,7 +6608,7 @@
    },
    {
     "label": "Rule",
-    "value": "Apply the complete damage total directly through the Hull severity table. The targeted arc loses no Armor Slots from this hit."
+    "value": "Apply the complete damage total directly using the target’s Hull thresholds and Overkill. The targeted arc loses no Armor Slots from this hit."
    }
   ],
   "highValueGroup": "Naval Weapon Tags"
@@ -51498,24 +51443,39 @@
    "Rules",
    "Starship"
   ],
-  "aliases": [],
-  "definition": "Combat scaled to vessels: range bands become kilometers, Hull integrity replaces HP, and crew positions (Pilot, Engineer, Gunner) have distinct roles; a starship combat round represents a longer stretch of fiction than a personal-scale round.",
+  "aliases": [
+   "System Damage",
+   "system integrity",
+   "firing arcs",
+   "space combat"
+  ],
+  "definition": "Each crew member has a Spotlight. The Keeper runs each opposing ship as a single action block. A Gunner rolls Finesse or Knowledge against Ship Evasion.",
   "status": "defined",
   "books": [
-   "Corebook"
+   "Corebook",
+   "Rust & Steel"
   ],
   "sources": [
    {
     "book": "Corebook",
-    "document": "VeilFarers Corebook 12.04",
-    "chapter": "Verified PDF term reference",
-    "page": 111,
-    "pdfPage": 111,
-    "reference": "PDF section containing Starship Combat",
-    "evidence": "Verified term extraction from canonical PDF"
+    "document": "VeilFarers Corebook 12.8",
+    "chapter": "Chapter 17",
+    "page": 164,
+    "pdfPage": 164,
+    "reference": "Chapter 17",
+    "evidence": null
+   },
+   {
+    "book": "Rust & Steel",
+    "document": "VeilFarers Rust & Steel 12.8",
+    "chapter": "Chapter 12",
+    "page": 176,
+    "pdfPage": 176,
+    "reference": "Chapter 12",
+    "evidence": null
    }
   ],
-  "occurrences": 1,
+  "occurrences": 2,
   "relatedTerms": [],
   "sourceEntryIds": [
    "corebook-starship-combat"
@@ -51526,7 +51486,29 @@
    "Naval"
   ],
   "authority": null,
-  "canonical": true
+  "canonical": true,
+  "ruleCard": [
+   {
+    "label": "Arcs",
+    "value": "Check the firing mount and defending arc separately. Each sector covers 90°. Turrets cover all four."
+   },
+   {
+    "label": "Critical hit",
+    "value": "Name the arc and up to one reachable system before rolling. A critical hit costing Hull removes 1 Integrity from the declared system."
+   },
+   {
+    "label": "Optional System Damage",
+    "value": "If the Keeper adopts this before the scene, a single hit costing at least 3 Hull after reductions also takes 1 Integrity from a system on a surviving ship. Direct loss and excess Heat are excluded."
+   },
+   {
+    "label": "Which system?",
+    "value": "Choose with a Lock established this scene or prior intel accepted by the Keeper. Otherwise roll a d8."
+   },
+   {
+    "label": "With the module",
+    "value": "2 Integrity gives −1 on that system’s rolls. At 1 add Disadvantage. At 0 it goes offline."
+   }
+  ]
  },
  {
   "id": "keeper-s-companion-starter-adventure",

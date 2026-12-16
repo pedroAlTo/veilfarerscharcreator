@@ -21,7 +21,7 @@ Al publicar una nueva edición:
 1. Actualiza los archivos PDF y los dos catálogos existentes, `public/download/downloads.json` y `public/rules-data/downloads.json`, manteniendo tamaños y SHA-256 correctos.
 2. Ejecuta `npm run sync:downloads` para sincronizar el HTML estático con el catálogo principal.
 3. Actualiza `lastmod` en el sitemap solo para páginas cuyo contenido cambió realmente.
-4. Ejecuta `node scripts/sync-downloads.mjs --check` y `node --test tests/seo-downloads.test.mjs tests/download-index-consistency.test.mjs tests/release-1206.test.mjs`.
+4. Ejecuta `node scripts/sync-downloads.mjs --check` y `node --test tests/seo-downloads.test.mjs tests/download-index-consistency.test.mjs tests/books-release.test.mjs`.
 
 Si sustituyes un PDF sin cambiar su URL, puede seguir en la caché del navegador durante un día. Para nuevas ediciones, usa nombres de archivo versionados y actualiza los enlaces.
 

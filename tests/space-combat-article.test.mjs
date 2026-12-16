@@ -13,6 +13,9 @@ test('English and Spanish space-combat pages expose their own canonical and rule
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.ok(html.includes(`https://veilfarers.com/behind-the-veil/${slug}.html`));
     assert.ok(html.includes('Corebook 12.8'));
+    for (const phrase of ['20 / 20', 'Major 6', 'Severe 12', 'Overkill', 'Tier 4 · DC 25', 'Tier 5 · DC 30', 'System Damage', '−2', 'VeilFarers_Rust_and_Steel_12.8.pdf#page=176']) {
+      assert.ok(html.includes(phrase), phrase);
+    }
     assert.ok(html.includes('Raphael Gonçalves'));
     assert.ok(html.includes('data-space-canvas'));
     assert.match(html, /overkill-pixel\.css/);
@@ -34,4 +37,20 @@ test('the arcade references the eight supplied single-ship sprites and the artic
   assert.match(game, /\[2, 4, 7, 10, 13, 16, 18, 20\]/);
   assert.match(read('public/behind-the-veil/index.html'), /data-publication-article="space-combat"/);
   assert.match(read('public/sitemap.xml'), /space-combat-es\.html/);
+});
+
+test('naval glossary and interactive examples use the same 12.8 rules as the article', () => {
+  const quick = JSON.parse(read('public/reference-data/encyclopedia-quick.json'));
+  const entry = id => quick.find(e => e.id === id);
+  assert.match(entry('corebook-sensor-lock').definition, /Tier DC/);
+  assert.match(entry('corebook-hull').definition, /Major and Severe/);
+  assert.match(entry('rust-steel-capital').definition, /once/);
+  assert.ok(entry('corebook-starship-combat').aliases.includes('System Damage'));
+  for (const id of ['corebook-hull','corebook-mount-rating-mr','corebook-sensor-lock','rust-steel-capital']) {
+    assert.ok(entry(id).sources.every(s => s.document.endsWith('12.8')));
+  }
+  const html = read('public/encyclopedia.html');
+  for (const name of ['sensorLockDC(tier)', 'sizeModifier(mult,target)', 'hullLossFromOverflow(damage']) {
+    assert.ok(html.includes(name));
+  }
 });

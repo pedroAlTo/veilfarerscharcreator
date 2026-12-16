@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ARCS, SHIP_PROFILES, createShipState, findShieldImpact, hullLossFromOverflow, regenerateArcs, resolveNavalHit, rollWeaponDamage } from '../public/space-combat-model.mjs';
+import { sensorLockDC, sizeModifier, ARCS, SHIP_PROFILES, createShipState, findShieldImpact, hullLossFromOverflow, regenerateArcs, resolveNavalHit, rollWeaponDamage } from '../public/space-combat-model.mjs';
 
 test('the five encounter hulls use the published tier and Mount Rating scale', () => {
   assert.deepEqual(SHIP_PROFILES.map(({ tier, mountRating }) => [tier, mountRating]), [[1, 1], [2, 2], [3, 2], [4, 3], [4, 3]]);
-  assert.deepEqual(SHIP_PROFILES.map(({ hull, arcSlots }) => [hull, arcSlots]), [[10, 3], [22, 6], [30, 9], [40, 12], [52, 13]]);
+  assert.deepEqual(SHIP_PROFILES.map(({ hull, arcSlots }) => [hull, arcSlots]), [[9, 3], [20, 6], [27, 9], [36, 12], [47, 13]]);
 });
 
 test('a ship weapon multiplies its full rolled dice and flat modifier by Mount Rating', () => {
@@ -15,12 +15,46 @@ test('a ship weapon multiplies its full rolled dice and flat modifier by Mount R
 test('naval damage consumes the impacted shield arc before converting overflow to hull loss', () => {
   const state = createShipState(SHIP_PROFILES[1]);
   const hit = resolveNavalHit(state, 10, 'fore');
-  assert.deepEqual(hit, { shieldLoss: 6, overflow: 4, hullLoss: 1, hull: 21, destroyed: false });
+  assert.deepEqual(hit, { shieldLoss: 6, overflow: 4, hullLoss: 1, hull: 19, destroyed: false });
   assert.equal(state.shields.aft, 6);
 });
 
-test('the hull damage bands preserve the published breakpoints and Overkill interval', () => {
-  assert.deepEqual([0, 1, 5, 6, 12, 13, 20, 21, 30, 31, 40, 41].map(hullLossFromOverflow), [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6]);
+test('12.8 uses printed thresholds, penetration and complete tens above effective Severe', () => {
+  assert.deepEqual(SHIP_PROFILES.map(p => [p.major, p.severe]), [[4,8],[6,12],[8,16],[10,20],[11,22]]);
+  const corvette = SHIP_PROFILES[1];
+  assert.deepEqual([0,1,5,6,11,12,21,22,31,32,112].map(d => hullLossFromOverflow(d, corvette)), [0,1,1,2,2,3,3,4,4,5,13]);
+  for (const [slots, tags, lost] of [[6, [], 3], [0, [], 4], [2, ['Energy'], 4], [4, ['Void'], 4]]) {
+    const target = createShipState(corvette);
+    target.shields.port = slots;
+    assert.equal(resolveNavalHit(target, 22, 'port', tags).hullLoss, lost);
+    assert.equal(target.hull, 20 - lost);
+  }
+});
+
+test('capital armor applies last, keeps spent slots and never takes more Hull than remains', () => {
+  const target = createShipState(SHIP_PROFILES[3]);
+  assert.equal(resolveNavalHit(target, 21, 'port').hullLoss, 0);
+  assert.equal(target.shields.port, 0);
+  assert.equal(resolveNavalHit(target, 30, 'port').hullLoss, 3);
+  target.hull = 1;
+  assert.equal(resolveNavalHit(target, 100, 'port').hullLoss, 1);
+});
+
+test('Plasma suppresses one regeneration on the impacted arc only', () => {
+  const target = createShipState(SHIP_PROFILES[1]);
+  for (let i = 0; i < 2; i++) resolveNavalHit(target, 2, 'aft', ['Plasma']);
+  target.shields.fore = 1;
+  regenerateArcs(target.shields, 6, 2, target.plasma);
+  assert.deepEqual([target.shields.aft, target.shields.fore], [2, 3]);
+  regenerateArcs(target.shields, 6, 2, target.plasma);
+  assert.equal(target.shields.aft, 4);
+});
+
+test('Sensor Lock uses target Tier and accuracy uses only the difference in MR', () => {
+  assert.deepEqual([undefined,1,2,3,4,5].map(t => sensorLockDC(t)), [10,10,15,20,25,30]);
+  for (const [a,b,modifier,disadvantage] of [[3,1,-2,true],[3,2,-2,false],[2,1,-2,false],[2,2,0,false],[1,3,0,false]]) {
+    assert.deepEqual(sizeModifier(a,b), { modifier, disadvantage });
+  }
 });
 
 test('each shield arc regenerates independently up to its hull maximum', () => {

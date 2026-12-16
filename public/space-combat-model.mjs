@@ -1,9 +1,9 @@
 export const SHIP_PROFILES = Object.freeze([
-  { id: 'courier', name: 'Courier / small craft', tier: 1, hull: 10, arcSlots: 3, heatCap: 8, evasion: 16, mountRating: 1, weapon: 'Light Missile', damage: [3, 6, 1], tags: ['Guided'] },
-  { id: 'corvette', name: 'Corvette', tier: 2, hull: 22, arcSlots: 6, heatCap: 12, evasion: 12, mountRating: 2, weapon: 'Pulse Cannon', damage: [2, 8, 1], tags: ['Energy'] },
-  { id: 'frigate', name: 'Frigate / destroyer', tier: 3, hull: 30, arcSlots: 9, heatCap: 16, evasion: 12, mountRating: 2, weapon: 'Medium Slug Cannon', damage: [3, 10, 0], tags: ['Kinetic'] },
-  { id: 'cruiser', name: 'Heavy Cruiser', tier: 4, hull: 40, arcSlots: 12, heatCap: 18, evasion: 8, mountRating: 3, weapon: 'Heavy Plasma Lance', damage: [4, 12, 2], tags: ['Energy', 'Plasma', 'Heavy'] },
-  { id: 'dreadnought', name: 'Dreadnought · Boss', tier: 4, hull: 52, arcSlots: 13, heatCap: 22, evasion: 8, mountRating: 3, weapon: 'Capital Missile', damage: [6, 8, 4], tags: ['Guided', 'Heavy'] },
+  { id: 'courier', name: 'Courier / Shuttle', tier: 1, hull: 9, major: 4, severe: 8, arcSlots: 3, heatCap: 8, evasion: 16, mountRating: 1, weapon: 'Light Missile', damage: [3, 6, 1], tags: ['Guided'] },
+  { id: 'corvette', name: 'Corvette', tier: 2, hull: 20, major: 6, severe: 12, arcSlots: 6, heatCap: 12, evasion: 12, mountRating: 2, weapon: 'Pulse Cannon', damage: [2, 8, 1], tags: ['Energy'] },
+  { id: 'frigate', name: 'Frigate / destroyer', tier: 3, hull: 27, major: 8, severe: 16, arcSlots: 9, heatCap: 16, evasion: 12, mountRating: 2, weapon: 'Medium Slug Cannon', damage: [3, 10, 0], tags: ['Kinetic'] },
+  { id: 'cruiser', name: 'Heavy Cruiser', tier: 4, hull: 36, major: 10, severe: 20, arcSlots: 12, heatCap: 18, evasion: 8, mountRating: 3, weapon: 'Heavy Plasma Lance', damage: [4, 12, 2], tags: ['Energy', 'Plasma', 'Heavy'] },
+  { id: 'dreadnought', name: 'Dreadnought · Boss', tier: 4, hull: 47, major: 11, severe: 22, arcSlots: 13, heatCap: 22, evasion: 8, mountRating: 3, weapon: 'Capital Missile', damage: [6, 8, 4], tags: ['Guided', 'Heavy'] },
 ]);
 
 export const ARCS = Object.freeze(['fore', 'aft', 'port', 'starboard']);
@@ -61,26 +61,42 @@ export function rollWeaponDamage(damage, mountRating, random = Math.random) {
   return { values, roll: total, damage: total * mountRating };
 }
 
-export function hullLossFromOverflow(damage) {
-  if (damage <= 0) return 0;
-  if (damage <= 5) return 1;
-  if (damage <= 12) return 2;
-  if (damage <= 20) return 3;
-  if (damage <= 30) return 4;
-  return 5 + Math.floor((damage - 31) / 10);
+// Corebook 12.8, ch. 17. Tier gates Sensor Lock. Only the two hull MRs affect size.
+export function sensorLockDC(tier = 1) {
+  return [10, 15, 20, 25, 30][tier - 1];
 }
 
-export function resolveNavalHit(target, damage, arc) {
+export function sizeModifier(attackerMR, targetMR) {
+  const gap = attackerMR - targetMR;
+  return { modifier: gap > 0 ? -2 : 0, disadvantage: gap === 2 };
+}
+
+export function hullLossFromOverflow(damage, profile, penetration = 0) {
+  if (damage <= 0) return 0;
+  const major = Math.max(1, profile.major - penetration);
+  const severe = Math.max(1, profile.severe - penetration);
+  const loss = damage >= severe ? 3 + Math.floor((damage - severe) / 10)
+    : damage >= major ? 2 : 1;
+  return Math.max(0, loss - (profile.tier === 4 ? 1 : 0));
+}
+
+export function resolveNavalHit(target, damage, arc, tags = []) {
   const shield = Math.min(target.shields[arc], damage);
   target.shields[arc] -= shield;
   const overflow = damage - shield;
-  const hullLoss = hullLossFromOverflow(overflow);
-  target.hull = Math.max(0, target.hull - hullLoss);
+  const penetration = tags.some(tag => tag === 'Void' || tag === 'Neural') ? 4
+    : tags.includes('Energy') || tags.includes('Plasma') ? 2 : 0;
+  const hullLoss = Math.min(target.hull, hullLossFromOverflow(overflow, target.profile, penetration));
+  target.hull -= hullLoss;
+  if (tags.includes('Plasma') && (shield || hullLoss)) target.plasma.add(arc);
   return { shieldLoss: shield, overflow, hullLoss, hull: target.hull, destroyed: target.hull === 0 };
 }
 
-export function regenerateArcs(shields, maximum, amount = 2) {
-  for (const arc of ARCS) shields[arc] = Math.min(maximum, shields[arc] + amount);
+export function regenerateArcs(shields, maximum, amount = 2, suppressed) {
+  for (const arc of ARCS) {
+    if (!suppressed?.has(arc)) shields[arc] = Math.min(maximum, shields[arc] + amount);
+  }
+  suppressed?.clear();
   return shields;
 }
 
@@ -90,5 +106,6 @@ export function createShipState(profile) {
     hull: profile.hull,
     shields: Object.fromEntries(ARCS.map((arc) => [arc, profile.arcSlots])),
     heat: 0,
+    plasma: new Set(),
   };
 }

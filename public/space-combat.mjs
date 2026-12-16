@@ -1,4 +1,4 @@
-import { ARCS, SHIP_PROFILES, PLAYER_SHIELD_PATHS, createShipState, findShieldImpact, regenerateArcs, resolveNavalHit, rollWeaponDamage } from './space-combat-model.mjs?v=20261007-2';
+import { ARCS, SHIP_PROFILES, PLAYER_SHIELD_PATHS, createShipState, findShieldImpact, regenerateArcs, resolveNavalHit, rollWeaponDamage } from './space-combat-model.mjs?v=20261216-1';
 import { createDamageDice } from './space-combat-dice.mjs?v=20261007-2';
 
 const canvas = document.querySelector('[data-space-canvas]');
@@ -8,10 +8,10 @@ if (canvas) {
   const page = document.documentElement.lang === 'es' ? 'es' : 'en';
   const text = page === 'es' ? {
     ready: 'LISTOS PARA DESPEGAR', launch: 'DESPEGAR', next: 'OLEADA SIGUIENTE', win: '¡BUEN VUELO, TRIPULACIÓN!', lost: 'INTEGRIDAD AGOTADA // NAVE PERDIDA', fire: 'DISPARAR CÁÑÓN DE PULSO',
-    wave: 'OLEADA', hull: 'Integridad del casco', shields: 'Escudos', hit: 'impacto en', damaged: 'Hull dañado', destroyed: 'Nave neutralizada', regen: 'La ronda termina: 2 Armor Slots recuperados por arco.', heat: 'Heat', overheat: '¡Heat sobre el Cap! Los sistemas han sufrido daños.', cooling: 'Sistemas enfriados: −3 Heat.', reinforced: 'Energía redirigida al arco seleccionado.', warning: 'Arco agotado: el impacto llega al Hull.', pause: 'Reanudar animaciones', paused: 'Pausar animaciones', restart: 'Jugar otra vez', medal: 'MEDALLA DE LA TRIPULACIÓN',
+    wave: 'OLEADA', hull: 'Integridad del casco', shields: 'Escudos', hit: 'impacto en', damaged: 'Hull dañado', destroyed: 'Nave neutralizada', regen: 'Fin de ronda. +2 Slots por arco salvo los afectados por Plasma.', heat: 'Heat', overheat: '¡Heat sobre el Cap! Los sistemas han sufrido daños.', cooling: 'Sistemas enfriados: −3 Heat.', reinforced: 'Energía redirigida al arco seleccionado.', warning: 'Arco agotado: el impacto llega al Hull.', pause: 'Reanudar animaciones', paused: 'Pausar animaciones', restart: 'Jugar otra vez', medal: 'MEDALLA DE LA TRIPULACIÓN',
   } : {
     ready: 'READY FOR LAUNCH', launch: 'LAUNCH', next: 'NEXT WAVE', win: 'GOOD FLIGHT, CREW!', lost: 'HULL DEPLETED // SHIP LOST', fire: 'FIRE PULSE CANNON',
-    wave: 'WAVE', hull: 'Hull integrity', shields: 'Shields', hit: 'impact on', damaged: 'Hull damaged', destroyed: 'Vessel disabled', regen: 'Round ends: 2 Armor Slots restored per arc.', heat: 'Heat', overheat: 'Heat is over Cap! Ship systems have taken damage.', cooling: 'Systems cooled: −3 Heat.', reinforced: 'Power rerouted to the selected arc.', warning: 'Arc depleted: the hit reached Hull.', pause: 'Resume animations', paused: 'Pause animations', restart: 'Play again', medal: 'CREW COMMENDATION',
+    wave: 'WAVE', hull: 'Hull integrity', shields: 'Shields', hit: 'impact on', damaged: 'Hull damaged', destroyed: 'Vessel disabled', regen: 'Round ends. +2 Slots per arc unless suppressed by Plasma.', heat: 'Heat', overheat: 'Heat is over Cap! Ship systems have taken damage.', cooling: 'Systems cooled: −3 Heat.', reinforced: 'Power rerouted to the selected arc.', warning: 'Arc depleted: the hit reached Hull.', pause: 'Resume animations', paused: 'Pause animations', restart: 'Play again', medal: 'CREW COMMENDATION',
   };
   const profileForWave = [SHIP_PROFILES[0], SHIP_PROFILES[1], SHIP_PROFILES[2], SHIP_PROFILES[3], SHIP_PROFILES[4]];
   const shipAssets = '/assets/behind-the-veil/space-combat/ships/';
@@ -52,8 +52,8 @@ if (canvas) {
   }
   function profileName(profile) {
     const names = page === 'es'
-      ? ['Caza ligero', 'Corbeta', 'Fragata', 'Crucero pesado', 'Dreadnought · Boss']
-      : ['Light fighter', 'Corvette', 'Frigate', 'Heavy Cruiser', 'Dreadnought · Boss'];
+      ? ['Lanzadera', 'Corbeta', 'Fragata', 'Crucero pesado', 'Dreadnought · Boss']
+      : ['Shuttle', 'Corvette', 'Frigate', 'Heavy Cruiser', 'Dreadnought · Boss'];
     return names[profileForWave.indexOf(profile)];
   }
   function stageSizes(wave) { return [56, 82, 114, 168, 240][wave]; }
@@ -139,7 +139,7 @@ if (canvas) {
   }
   function attackHit(target, arc, incomingProfile, contact) {
     const rolled = rollWeaponDamage(incomingProfile.damage, incomingProfile.mountRating);
-    const result = resolveNavalHit(target === state.player ? target : target.ship, rolled.damage, arc);
+    const result = resolveNavalHit(target === state.player ? target : target.ship, rolled.damage, arc, incomingProfile.tags);
     const onPlayer = target === state.player;
     damageDice.roll(onPlayer ? 'keeper' : 'player', { ...rolled, faces: incomingProfile.damage[1], modifier: incomingProfile.damage[2], mountRating: incomingProfile.mountRating, weapon: incomingProfile.weapon });
     const x = contact?.x ?? (onPlayer ? state.playerX : target.x);
@@ -283,7 +283,9 @@ if (canvas) {
       state.roundElapsed += dt;
       if (state.roundElapsed >= 6) {
         state.roundElapsed -= 6;
-        regenerateArcs(state.player.shields, playerProfile.arcSlots);
+        for (const ship of [state.player, ...state.enemies.map(enemy => enemy.ship)]) {
+          regenerateArcs(ship.shields, ship.profile.arcSlots, 2, ship.plasma);
+        }
         if (!state.roundFired) state.player.heat = Math.max(0, state.player.heat - 1);
         state.roundFired = false;
         announce(text.regen);
