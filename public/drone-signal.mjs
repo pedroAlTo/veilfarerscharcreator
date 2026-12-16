@@ -1,12 +1,12 @@
-/** Drone signal: Corebook 12.06, pp. 137–140.
+/** Drone signal: Corebook 12.8, pp. 139–142.
  * Range bands and signal states are discrete. This is not a radio-strength percentage.
  * `relay` means the drone is actually routed through a surviving Relay Node.
  * `protectionCountered` means this specific obstruction has been bypassed in the fiction.
  * Shielded compartments require the Keeper to declare Unstable or Lost before deployment.
  */
 export const DRONE_SIGNAL_SOURCE = Object.freeze({
-  book: 'VeilFarers Corebook', version: '12.06', pages: [137, 138, 140],
-  url: '/download/VeilFarers_Corebook_12.06.pdf#page=137',
+  book: 'VeilFarers Corebook', version: '12.8', pages: [139, 140, 142],
+  url: '/download/VeilFarers_Corebook_12.8.pdf#page=139',
 });
 
 export const DRONE_RANGES = Object.freeze(['melee', 'very-close', 'close', 'far', 'very-far', 'beyond']);

@@ -182,7 +182,7 @@ test('Repair notice remains independent while the new books have their own notic
   const styles = read('../public/home-cinematic.css')
   const manifest = JSON.parse(read('../public/download/downloads.json'))
   const rust = manifest.items.find(item => item.id === 'rust-and-steel')
-  const pdf = readFileSync(new URL('../public/download/VeilFarers_Rust_and_Steel_12.06.pdf', import.meta.url))
+  const pdf = readFileSync(new URL('../public/download/VeilFarers_Rust_and_Steel_12.8.pdf', import.meta.url))
 
   assert.ok(home.indexOf('id="rust-download-correction"') < home.indexOf('id="beta-invitation"'))
   assert.match(home, /Rust &amp; Steel is back in the forge/)
@@ -241,7 +241,7 @@ test('homepage notices share numbered manual navigation without sharing dismissa
   assert.match(home, /cta-carousel-scheduled\.js\?v=/)
   assert.match(home, /kryllian-rust-repair-notice\.png\?v=20260901-1/)
   assert.match(home, /Colour sketch of Xirith's four-armed mechanic/)
-  assert.match(carousel, /\['pricing', 'behind', 'books', 'crossing', 'release', 'beta', 'minis'\]/)
+  assert.match(carousel, /\['books', 'invite', 'pricing', 'behind', 'crossing', 'release', 'beta', 'minis'\]/)
   assert.match(home, /data-cta-owner="minis"/)
   assert.match(carousel, /vf:cta-switch-request/)
   assert.match(carousel, /data-cta-inbox/)
@@ -411,11 +411,11 @@ test('public discovery pages expose canonical, social and structured metadata', 
 
 test('every book page offers its own tracked direct PDF download', () => {
   const books = [
-    ['corebook.html', '/download/VeilFarers_Corebook_12.06.pdf', 'VeilFarers Corebook', '12.06'],
-    ['keepers-companion.html', '/download/VeilFarers_Keepers_Companion_12.06.pdf', "VeilFarers Keeper's Companion", '12.06'],
-    ['rust-and-steel.html', '/download/VeilFarers_Rust_and_Steel_12.06.pdf', 'VeilFarers: Rust &amp; Steel', '12.06'],
-    ['hearts-in-the-void.html', '/download/VeilFarers_Hearts_in_the_Void_12.06.pdf', 'Hearts in the Void', '12.06'],
-    ['alien-archives.html', '/download/VeilFarers_Alien_Species_12.06.pdf', 'VeilFarers: Alien Species', '12.06']
+    ['corebook.html', '/download/VeilFarers_Corebook_12.8.pdf', 'VeilFarers Corebook', '12.8'],
+    ['keepers-companion.html', '/download/VeilFarers_Keepers_Companion_12.8.pdf', "VeilFarers Keeper's Companion", '12.8'],
+    ['rust-and-steel.html', '/download/VeilFarers_Rust_and_Steel_12.8.pdf', 'VeilFarers: Rust &amp; Steel', '12.8'],
+    ['hearts-in-the-void.html', '/download/VeilFarers_Hearts_in_the_Void_12.8.pdf', 'Hearts in the Void', '12.8'],
+    ['alien-archives.html', '/download/VeilFarers_Alien_Species_12.8.pdf', 'VeilFarers: Alien Species', '12.8']
   ]
 
   for (const [file, href, title, version] of books) {

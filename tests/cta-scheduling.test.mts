@@ -5,12 +5,12 @@ import {CTA_IDS,ARTICLE_IDS,defaultCtaConfig,normalizeCtaConfig,mergeCtaConfig,c
 
 const read=(path:string)=>readFileSync(new URL(path,import.meta.url),'utf8')
 
-test('default content keeps existing campaign order and both published articles',()=>{
-  assert.deepEqual(CTA_IDS,['pricing','behind','books','crossing','release','beta','minis'])
+test('new release and invitation lead the notices and keep all three articles',()=>{
+  assert.deepEqual(CTA_IDS,['books','invite','pricing','behind','crossing','release','beta','minis'])
   assert.deepEqual(ARTICLE_IDS,['overkill','drones','space-combat'])
   assert.equal(defaultCtaConfig.version,2)
-  assert.equal(defaultCtaConfig.notices.pricing.priority,1)
-  assert.equal(defaultCtaConfig.notices.behind.priority,2)
+  assert.equal(defaultCtaConfig.notices.pricing.priority,3)
+  assert.equal(defaultCtaConfig.notices.behind.priority,4)
   assert.equal(defaultCtaConfig.articles.overkill.enabled,true)
   assert.equal(defaultCtaConfig.articles.drones.enabled,true)
   assert.equal(defaultCtaConfig.articles['space-combat'].enabled,true)
@@ -70,4 +70,20 @@ test('portal retains scheduled campaign access and verifies the Identity admin r
   const endpoint=read('../netlify/functions/_content-handlers.mts')
   assert.match(endpoint,/requireContentAdmin\(user\)/)
   assert.match(endpoint,/services.verifyRequestOrigin\(req\)/)
+})
+
+test('12.8 migrates the former default book slot without reactivating old notices',()=>{
+  const config=normalizeCtaConfig({version:2,notices:{
+    books:{priority:3,enabled:true},behind:{priority:2},release:{priority:5,enabled:false},
+    minis:{priority:6,startsAt:'2026-10-04T10:00:00Z'}
+  }})
+  assert.equal(config.notices.books.priority,1)
+  assert.equal(config.notices.invite.priority,2)
+  assert.equal(config.notices.release.enabled,false)
+  assert.equal(config.notices.minis.startsAt,'2026-10-04T10:00:00.000Z')
+  const edited=mergeCtaConfig(config,{notices:{books:{priority:7},invite:{enabled:false}}})
+  assert.deepEqual(normalizeCtaConfig(edited),edited)
+  assert.equal(edited.notices.books.priority,7)
+  assert.equal(edited.notices.invite.enabled,false)
+  assert.deepEqual(defaultCtaConfig,JSON.parse(read('../public/data/cta-schedule.json')))
 })

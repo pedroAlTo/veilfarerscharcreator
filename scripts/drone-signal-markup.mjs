@@ -8,7 +8,7 @@ const copy = {
   state:'SIGNAL', range:'RANGE', replay:'Replay flight',
   instructions:'Drag the range control to explore a position, or replay the flight. Range bands are narrative distances, not a measurement in metres.',
   caption:'Direct RF is Stable nearby. At Far, the protected area’s active jammer makes it Unstable. At Very Far, distance and jamming combine: the link is Lost and the drone follows its Freeze protocol.',
-  source:'Corebook 12.06 · pp. 137–140',
+  source:'Corebook 12.8 · pp. 139–142',
   notes:{jammed:'An active jammer worsens signal by one step. With no preparation, the drone freezes when the link is Lost.',open:'An open route removes the jammer from this example. Distance alone still makes Very Far Unstable and Beyond Very Far Lost.',channel:'The crew has found a channel allowed through this protection. Distance still matters: an approved channel is not a range extender.',relay:'The drone routes through a surviving Relay Node. It improves signal by one step; it does not automatically bypass a sealed vault or Faraday cage.'},
  },
  es: {
@@ -18,7 +18,7 @@ const copy = {
   state:'SEÑAL', range:'ALCANCE', replay:'Repetir vuelo',
   instructions:'Mueve el control de alcance para explorar una posición o repite el vuelo. Las bandas son distancias narrativas, no una medida en metros.',
   caption:'El enlace RF directo es Estable de cerca. En Lejos, el inhibidor del área protegida lo vuelve Inestable. En Muy lejos se combinan distancia e interferencia: la señal se pierde y el dron sigue su protocolo de Detenerse.',
-  source:'Corebook 12.06 · págs. 137–140',
+  source:'Corebook 12.8 · págs. 139–142',
   notes:{jammed:'Un inhibidor activo empeora la señal un paso. Sin preparación, el dron se detiene cuando pierde la conexión.',open:'La ruta abierta elimina el inhibidor de este ejemplo. La distancia por sí sola vuelve Inestable la señal en Muy lejos y la pierde más allá.',channel:'El grupo ha encontrado un canal permitido a través de esta protección. La distancia sigue contando: un canal permitido no amplía el alcance.',relay:'El dron se comunica a través de un repetidor operativo. Mejora la señal un paso; no atraviesa automáticamente una cámara sellada o una jaula de Faraday.'},
  },
 };

@@ -38,7 +38,7 @@ test('Tactical Armor uses five slots and adds wearer level to both base threshol
   assert.equal(resolveOverkill(32).hp, 4, 'available armor does not automatically soak a hit');
 });
 
-test('selectable light, medium and heavy armor use Corebook 12.06 thresholds and slots',()=>{
+test('selectable light, medium and heavy armor use Corebook 12.8 thresholds and slots',()=>{
   assert.deepEqual(ARMOR_PROFILES.map(p=>[p.name,p.weight,p.baseMajor,p.baseSevere,p.slots]),[
     ['Frontier Vest','Light',5,11,3],['Tactical Armor','Medium',10,20,5],['Power Armor','Heavy',15,30,8],
   ]);

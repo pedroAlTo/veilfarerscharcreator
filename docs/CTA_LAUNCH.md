@@ -2,13 +2,18 @@
 
 The Admin CTA schedule controls which notices are live and their order. Bundled defaults are:
 
-1. An Important Pricing Update
-2. Behind the Veil update
-3. Books 12.06
-4. New! First Crossing Lite 1.1
-5. Rust & Steel repair notice
-6. Beta tester invitation
-7. Nine Signals — Coming soon
+1. Books 12.8
+2. An invitation
+3. An Important Pricing Update (expired)
+4. Behind the Veil update
+5. New! First Crossing Lite 1.1
+6. Rust & Steel repair notice
+7. Beta tester invitation
+8. Nine Signals — Coming soon
+
+The 12.8 release has a new dismissal key. Older schedules with Books and Behind the Veil still in slots 3 and 2 receive the new pair first. The other notices retain their relative order, dates and enabled flags. The old Rust & Steel message remains paused if previously paused. Other custom schedules keep their manual priorities.
+
+The invitation uses the independent Admin entry "An invitation" and the direct link /#invitation. Its link in the books panel follows its visibility. In Netlify Forms, use veilfarers-invitation to review requests. The only visible field is the email address. No automatic invitation or account is created. Use the addresses only for this round and remove them when it closes or a person withdraws. Pause the notice in Admin at the end of the round.
 
 The pricing notice ends on 7 October 2026 at 21:59:59 UTC by default. Its Downloads banner/countdown uses the same schedule. Start now enables an item and clears its date window; Pause disables it while retaining its dates. Dates in Admin are entered in the browser's displayed time zone and stored in UTC.
 

@@ -1,10 +1,12 @@
 (() => {
   const inbox = document.querySelector('[data-cta-inbox]');
   if (!(inbox instanceof HTMLButtonElement)) return;
-  let order = ['pricing', 'behind', 'books', 'crossing', 'release', 'beta', 'minis'].filter(id => document.querySelector('[data-cta-notice="' + id + '"]'));
+  let order = ['books', 'invite', 'pricing', 'behind', 'crossing', 'release', 'beta', 'minis'].filter(id => document.querySelector('[data-cta-notice="' + id + '"]'));
   const states = Object.fromEntries(order.map(id => [id, { active: false, deleted: false, open: false, ready: false, auto: false }]));
   const titles = Object.fromEntries(order.map(id => [id, document.querySelector('[data-cta-notice="' + id + '"]').dataset.ctaTitle]));
   let schedule = {};
+  const inviteLink = document.querySelector('[data-invite-link]');
+  inviteLink?.addEventListener('click', () => requestOpen('invite'));
   const boundNavigation = new WeakSet();
   let scheduleReady = false;
   let initialOpenHandled = false;
@@ -52,6 +54,7 @@
   }
   function syncInterface(animate = false) {
     const available = availableNotices();
+    if (inviteLink) inviteLink.hidden = !available.includes('invite');
     const nextOrder = available.join(',');
     if (nextOrder !== paginationOrder) {
       const focused = document.activeElement;
@@ -92,8 +95,9 @@
   }
   function openInitial() {
     if (initialOpenHandled || !scheduleReady || document.readyState !== 'complete') return;
-    const direct = location.hash === '#minis' && availableNotices().includes('minis');
-    const target = direct ? 'minis' : order.find(id => states[id].ready && states[id].auto && isLive(id) && !states[id].deleted);
+    const selected = location.hash === '#invitation' ? 'invite' : location.hash === '#minis' ? 'minis' : null;
+    const direct = selected && availableNotices().includes(selected);
+    const target = direct ? selected : order.find(id => states[id].ready && states[id].auto && isLive(id) && !states[id].deleted);
     if (!target) return;
     initialOpenHandled = true;
     setTimeout(() => {
@@ -121,7 +125,7 @@
     syncInterface(Boolean(detail.animate));
     openInitial();
   });
-  window.addEventListener('hashchange', () => { if (location.hash === '#minis') requestOpen('minis', true); });
+  window.addEventListener('hashchange', () => { if (location.hash === '#minis') requestOpen('minis', true); else if (location.hash === '#invitation') requestOpen('invite', true); });
   window.addEventListener('load', openInitial, { once: true });
   syncInterface();
   window.dispatchEvent(new CustomEvent('vf:cta-state-request'));

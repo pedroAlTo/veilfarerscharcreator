@@ -9,7 +9,7 @@
   const saveButton = document.querySelector('#cta-admin-save');
   const reloadButton = document.querySelector('#cta-admin-reload');
   const names = {
-    notices: { pricing: 'Important pricing update', behind: 'Behind the Veil', books: 'Books 12.06', crossing: 'First Crossing 1.1', release: 'Rust & Steel correction', beta: 'Beta tester invitation', minis: 'Ancestry mini-expansions' },
+    notices: { pricing: 'Important pricing update', behind: 'Behind the Veil', books: 'Books 12.8', invite: 'An invitation', crossing: 'First Crossing 1.1', release: 'Rust & Steel correction', beta: 'Beta tester invitation', minis: 'Ancestry mini-expansions' },
     articles: { overkill: 'Overkill', drones: 'Drones · English & Español', 'space-combat': 'Space Combat · English & Español' }
   };
   let config = null, authorized = false, busy = false, dirty = false, generation = 0;

@@ -1,4 +1,4 @@
-// Printed armor profiles: VeilFarers Corebook 12.06, pp. 124–126. The demo soldier is level 2.
+// Printed armor profiles: VeilFarers Corebook 12.8, pp. 126–128. The demo soldier is level 2.
 export const ARMOR_PROFILES = Object.freeze([
   Object.freeze({id:'frontier-vest',name:'Frontier Vest',weight:'Light',baseMajor:5,baseSevere:11,level:2,slots:3,feature:'Flexible · +1 Evasion'}),
   Object.freeze({id:'tactical-armor',name:'Tactical Armor',weight:'Medium',baseMajor:10,baseSevere:20,level:2,slots:5,feature:'Tactical · +1 Instinct for perception; Reflective cancels Energy penetration'}),

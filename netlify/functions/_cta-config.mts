@@ -1,4 +1,4 @@
-export const CTA_IDS=['pricing','behind','books','crossing','release','beta','minis'] as const
+export const CTA_IDS=['books','invite','pricing','behind','crossing','release','beta','minis'] as const
 export const ARTICLE_IDS=['overkill','drones','space-combat'] as const
 export type CtaId=(typeof CTA_IDS)[number]
 export type ArticleId=(typeof ARTICLE_IDS)[number]
@@ -9,13 +9,14 @@ const pricingDeadline='2026-10-07T21:59:59.000Z'
 export const defaultCtaConfig=Object.freeze({
   version:2 as const,
   notices:{
-    pricing:{enabled:true,startsAt:null,endsAt:pricingDeadline,priority:1},
-    behind:{enabled:true,startsAt:null,endsAt:null,priority:2},
-    books:{enabled:true,startsAt:null,endsAt:null,priority:3},
-    crossing:{enabled:true,startsAt:null,endsAt:null,priority:4},
-    release:{enabled:true,startsAt:null,endsAt:null,priority:5},
-    beta:{enabled:true,startsAt:null,endsAt:null,priority:6},
-    minis:{enabled:true,startsAt:null,endsAt:null,priority:7},
+    books:{enabled:true,startsAt:null,endsAt:null,priority:1},
+    invite:{enabled:true,startsAt:null,endsAt:null,priority:2},
+    pricing:{enabled:true,startsAt:null,endsAt:pricingDeadline,priority:3},
+    behind:{enabled:true,startsAt:null,endsAt:null,priority:4},
+    crossing:{enabled:true,startsAt:null,endsAt:null,priority:5},
+    release:{enabled:true,startsAt:null,endsAt:null,priority:6},
+    beta:{enabled:true,startsAt:null,endsAt:null,priority:7},
+    minis:{enabled:true,startsAt:null,endsAt:null,priority:8},
   } satisfies Record<CtaId,CtaSettings>,
   articles:{
     overkill:{enabled:true,startsAt:null,endsAt:null,priority:2},
@@ -50,9 +51,17 @@ export function normalizeCtaConfig(value:any):ContentConfig{
       priority:Math.max(1,Math.min(99,Math.round(Number(item.priority)||fallback.priority)))
     })]
   }))
+  const notices=normalizeGroup(CTA_IDS,value?.notices,defaultCtaConfig.notices) as Record<CtaId,CtaSettings>
+  // Introduce the release pair once on legacy schedules using the previous default
+  // book position. Keep dates, enabled flags and the relative order of older notices.
+  if(record(value?.notices) && !Object.hasOwn(value.notices,'invite') && value.notices.books?.priority===3 && value.notices.behind?.priority===2){
+    notices.books.priority=1
+    const others=CTA_IDS.filter(id=>id!=='books' && id!=='invite').sort((a,b)=>notices[a].priority-notices[b].priority)
+    others.forEach((id,index)=>{notices[id].priority=index+3})
+  }
   return {
     version:2,
-    notices:normalizeGroup(CTA_IDS,value?.notices,defaultCtaConfig.notices) as Record<CtaId,CtaSettings>,
+    notices,
     articles:normalizeGroup(ARTICLE_IDS,value?.articles,defaultCtaConfig.articles) as Record<ArticleId,CtaSettings>
   }
 }

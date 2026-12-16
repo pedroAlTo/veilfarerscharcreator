@@ -1,47 +1,53 @@
 {
   "version": 2,
   "notices": {
-    "pricing": {
+    "books": {
       "enabled": true,
       "startsAt": null,
-      "endsAt": "2026-10-07T21:59:59.000Z",
+      "endsAt": null,
       "priority": 1
     },
-    "behind": {
+    "invite": {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
       "priority": 2
     },
-    "books": {
+    "pricing": {
       "enabled": true,
       "startsAt": null,
-      "endsAt": null,
+      "endsAt": "2026-10-07T21:59:59.000Z",
       "priority": 3
     },
-    "crossing": {
+    "behind": {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
       "priority": 4
     },
-    "release": {
+    "crossing": {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
       "priority": 5
     },
-    "beta": {
+    "release": {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
       "priority": 6
     },
-    "minis": {
+    "beta": {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
       "priority": 7
+    },
+    "minis": {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "priority": 8
     }
   },
   "articles": {

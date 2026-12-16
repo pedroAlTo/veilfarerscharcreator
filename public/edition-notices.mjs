@@ -54,7 +54,7 @@ window.addEventListener('pagehide',stopDice);
 if(window.VF_MINI_SURVEY_ENABLED)import('./mini-survey.mjs?v=20260909-1');
 for(const modal of document.querySelectorAll('[data-simple-notice]')){
  const id=modal.dataset.ctaNotice;
- const key=id==='minis'?'vf-ancestry-minis-01-notice':`vf-${id}-notice-${id==='books'?'12.06':'1.1'}`;
+ const key=id==='minis'?'vf-ancestry-minis-01-notice':`vf-${id}-notice-${id==='books'?'12.8':id==='invite'?'1':'1.1'}`;
  const inbox=document.querySelector('[data-cta-inbox]');let deleted=false,shelved=false;
  const shelvedKey=key+'-shelved';
  try{shelved=sessionStorage.getItem(shelvedKey)==='1';}catch{}
@@ -75,3 +75,31 @@ for(const modal of document.querySelectorAll('[data-simple-notice]')){
  });
  report();
 }
+
+// Netlify detects the named form in index.html. Keep addresses out of browser storage and URLs.
+const invitation = document.querySelector('form[name="veilfarers-invitation"]');
+invitation?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = invitation.querySelector('button');
+  const status = document.querySelector('[data-invite-status]');
+  if (button.disabled || !invitation.reportValidity()) return;
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(invitation.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(invitation)),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error('Invitation request failed');
+    invitation.reset();
+    invitation.hidden = true;
+    status.textContent = 'You’re on the list. Thanks for being curious!';
+    if (invitation.closest('dialog').open) status.focus();
+  } catch {
+    status.textContent = 'That didn’t go through. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});

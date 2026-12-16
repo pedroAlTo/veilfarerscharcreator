@@ -151,11 +151,11 @@
     return true;
   };
   const bookPdfFiles = new Set([
-    '/download/VeilFarers_Corebook_12.06.pdf',
-    '/download/VeilFarers_Keepers_Companion_12.06.pdf',
-    '/download/VeilFarers_Hearts_in_the_Void_12.06.pdf',
-    '/download/VeilFarers_Rust_and_Steel_12.06.pdf',
-    '/download/VeilFarers_Alien_Species_12.06.pdf',
+    '/download/VeilFarers_Corebook_12.8.pdf',
+    '/download/VeilFarers_Keepers_Companion_12.8.pdf',
+    '/download/VeilFarers_Hearts_in_the_Void_12.8.pdf',
+    '/download/VeilFarers_Rust_and_Steel_12.8.pdf',
+    '/download/VeilFarers_Alien_Species_12.8.pdf',
     '/download/VeilFarers_First_Crossing_1.1.pdf'
   ]);
   document.addEventListener('click', event => {

@@ -12,7 +12,7 @@ test('English and Spanish space-combat pages expose their own canonical and rule
     const html = read(path);
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.ok(html.includes(`https://veilfarers.com/behind-the-veil/${slug}.html`));
-    assert.ok(html.includes('Corebook 12.06'));
+    assert.ok(html.includes('Corebook 12.8'));
     assert.ok(html.includes('Raphael Gonçalves'));
     assert.ok(html.includes('data-space-canvas'));
     assert.match(html, /overkill-pixel\.css/);
